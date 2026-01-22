@@ -1,0 +1,1 @@
+This module for v16 odoo works in a nice waya nd depends on several modules.
