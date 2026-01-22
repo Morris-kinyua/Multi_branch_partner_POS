@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="multi_branch_pos_partner.PartnerDetailsEdit" t-inherit="point_of_sale.PartnerDetailsEdit" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('partner-details-right')]//div[hasclass('partner-detail')][last()]" position="after">
+            <div class="partner-detail">
+                <span class="label">Branch</span>
+                <select class="detail" name="branch_id" t-on-change="onChangeBranch">
+                    <option value="">None</option>
+                    <t t-foreach="branchOptions" t-as="branch" t-key="branch.id">
+                        <option t-att-value="branch.id" t-att-selected="props.partner.branch_id and (props.partner.branch_id[0] == branch.id or props.partner.branch_id == branch.id)">
+                            <t t-esc="branch.name" />
+                        </option>
+                    </t>
+                </select>
+            </div>
+        </xpath>
+    </t>
+
+</templates>
